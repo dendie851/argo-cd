@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  # Gitea: Git Service (Alternative GitHub)
+  gitea:
+    image: gitea/gitea:latest
+    container_name: gitea
+    restart: always
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+    networks:
+      - cicd-net
+    ports:
+      - "3001:3000" # Diakses di port 3001 agar tidak bentrok
+      - "222:22"
+    volumes:
+      - gitea_data:/data
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+
+  
+networks:
+  cicd-net:
+    driver: bridge
+
+volumes:
+  gitea_data:
